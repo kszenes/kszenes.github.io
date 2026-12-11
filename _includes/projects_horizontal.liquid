@@ -4,7 +4,16 @@
       <div class="row no-gutters">
         {% if project.img %}
           <div class="col-md-6">
-            {% include figure.liquid loading="eager" path=project.img sizes="(min-width: 768px) 156px, 50vw" alt="project thumbnail" class="card-img" %}
+            {% if project.img_dark %}
+              <div class="repo-img-light">
+                {% include figure.liquid loading="eager" path=project.img sizes="(min-width: 768px) 156px, 50vw" alt="project thumbnail" class="card-img" %}
+              </div>
+              <div class="repo-img-dark">
+                {% include figure.liquid loading="eager" path=project.img_dark sizes="(min-width: 768px) 156px, 50vw" alt="project thumbnail" class="card-img" %}
+              </div>
+            {% else %}
+              {% include figure.liquid loading="eager" path=project.img sizes="(min-width: 768px) 156px, 50vw" alt="project thumbnail" class="card-img" %}
+            {% endif %}
           </div>
         {% endif %}
         <div class="{% if project.img %}col-md-6{% else %}col-md-12{% endif %}">
